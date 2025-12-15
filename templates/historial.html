@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Historial - Clima Chile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="/">Clima Chile</a>
+      <a class="btn btn-outline-light btn-sm" href="/">Volver</a>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Historial guardado</h1>
+        <p class="text-muted">Últimas consultas almacenadas en la base de datos.</p>
+
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Ciudad</th>
+                <th>Temp</th>
+                <th>Sensación</th>
+                <th>Humedad</th>
+                <th>Viento</th>
+                <th>Condición</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in registros %}
+              <tr>
+                <td class="text-nowrap">{{ r.fetched_at }}</td>
+                <td>{{ r.ciudad }} - {{ r.pais }}</td>
+                <td>{{ r.temperatura_c }} °C</td>
+                <td>{{ r.sensacion_c }} °C</td>
+                <td>{{ r.humedad_pct }} %</td>
+                <td>{{ r.viento_kph }} km/h</td>
+                <td>{{ r.condicion }}</td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="text-center text-muted py-4">
+                  Aún no hay registros guardados.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
